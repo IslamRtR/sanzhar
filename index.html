@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Досымға туған күн сүрпризі</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: #0d1117;
+            color: #e6edf3;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ПЕРВАЯ СТРАНИЦА - ФОТО И МУЗЫКА */
+        #page1 {
+            background: #0d1117;
+        }
+
+        .photo-slider {
+            width: 100%;
+            max-width: 1200px;
+            height: 650px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            margin-bottom: 30px;
+            border: 1px solid #30363d;
+        }
+
+        .slides {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-size: 1rem;
+            color: #d4a017;
+            border: 1px solid #30363d;
+            font-weight: 500;
+        }
+
+        .prev-btn,
+        .next-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            color: #e6edf3;
+            border: 1px solid #30363d;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .prev-btn:hover,
+        .next-btn:hover {
+            background: #1f6feb;
+            border-color: #1f6feb;
+            color: white;
+        }
+
+        .prev-btn {
+            left: 15px;
+        }
+
+        .next-btn {
+            right: 15px;
+        }
+
+        .music-player {
+            width: 90%;
+            max-width: 600px;
+            background: #161b22;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #30363d;
+        }
+
+        .music-title {
+            color: #d4a017;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        audio {
+            width: 100%;
+            border-radius: 10px;
+            background: #0d1117;
+            padding: 5px;
+            border: 1px solid #30363d;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: #0d1117;
+        }
+
+        .next-page-btn {
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #1f6feb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: 1px solid #30363d;
+        }
+
+        .next-page-btn:hover {
+            background: #2c81ff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(31, 111, 235, 0.3);
+        }
+
+        /* ВТОРАЯ СТРАНИЦА - ГОЛОСОВОЕ ПОЖЕЛАНИЕ */
+        #page2 {
+            background: #0d1117;
+        }
+
+        .voice-container {
+            width: 90%;
+            max-width: 600px;
+            background: #161b22;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid #30363d;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .girl-name {
+            font-size: 2.5rem;
+            color: #d4a017;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .voice-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #e6edf3;
+            font-weight: 400;
+        }
+
+        .voice-message-box {
+            background: #0d1117;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 3px solid #1f6feb;
+        }
+
+        .voice-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #c9d1d9;
+        }
+
+        .voice-btn {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: #1f6feb;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            margin: 25px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s;
+            border: 2px solid #30363d;
+        }
+
+        .voice-btn:hover {
+            background: #2c81ff;
+            transform: scale(1.05);
+            border-color: #1f6feb;
+        }
+
+        .voice-btn.playing {
+            background: #238636;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(35, 134, 54, 0.4);
+            }
+            70% {
+                transform: scale(1.02);
+                box-shadow: 0 0 0 10px rgba(35, 134, 54, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(35, 134, 54, 0);
+            }
+        }
+
+        .voice-audio {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+            background: #0d1117;
+            padding: 10px;
+            border: 1px solid #30363d;
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #30363d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: 1px solid #3d444d;
+        }
+
+        .back-btn:hover {
+            background: #3d444d;
+            transform: translateY(-2px);
+        }
+
+        /* ТРЕТЬЯ СТРАНИЦА - МИНИ ИГРА */
+        #page3 {
+            background: #0d1117;
+        }
+
+        .game-container {
+            width: 90%;
+            max-width: 800px;
+            background: #161b22;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #30363d;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-title {
+            font-size: 2.8rem;
+            color: #d4a017;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .game-subtitle {
+            font-size: 1.3rem;
+            color: #8b949e;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .game-rules {
+            background: #0d1117;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border: 1px solid #30363d;
+            text-align: left;
+        }
+
+        .game-rules h3 {
+            color: #d4a017;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .game-rules ul {
+            padding-left: 20px;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        .game-rules li {
+            margin-bottom: 10px;
+        }
+
+        .game-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .number-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .number-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #21262d;
+            border: 2px solid #30363d;
+            color: #e6edf3;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .number-btn:hover {
+            background: #30363d;
+            border-color: #1f6feb;
+            transform: scale(1.1);
+        }
+
+        .number-btn.selected {
+            background: #1f6feb;
+            border-color: #1f6feb;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(31, 111, 235, 0.5);
+        }
+
+        .play-btn {
+            padding: 18px 50px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+            border: 2px solid #2ea043;
+        }
+
+        .play-btn:hover:not(:disabled) {
+            background: #2ea043;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(35, 134, 54, 0.3);
+        }
+
+        .play-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .reset-btn {
+            padding: 15px 40px;
+            background: #da3633;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            background: #f85149;
+            transform: translateY(-2px);
+        }
+
+        .game-result {
+            margin-top: 40px;
+            padding: 30px;
+            background: #0d1117;
+            border-radius: 15px;
+            border: 2px solid #30363d;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-text {
+            font-size: 2.2rem;
+            color: #3fb950;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .result-subtext {
+            font-size: 1.2rem;
+            color: #8b949e;
+            text-align: center;
+        }
+
+        .win-animation {
+            font-size: 3rem;
+            animation: celebrate 1s ease infinite alternate;
+            margin: 20px 0;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px #3fb950;
+            }
+            100% {
+                transform: scale(1.2);
+                text-shadow: 0 0 30px #3fb950;
+            }
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 30px;
+            padding: 20px;
+            background: #21262d;
+            border-radius: 15px;
+            border: 1px solid #30363d;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-label {
+            color: #8b949e;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .score-value {
+            color: #d4a017;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Индикатор страниц */
+        .page-indicator {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #30363d;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-dot.active {
+            background: #1f6feb;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px #1f6feb;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .photo-slider {
+                height: 450px;
+                margin-top: 20px;
+            }
+
+            .voice-container, .game-container {
+                padding: 30px 20px;
+            }
+
+            .girl-name, .game-title {
+                font-size: 2rem;
+            }
+
+            .voice-title {
+                font-size: 1.5rem;
+            }
+
+            .voice-btn {
+                width: 140px;
+                height: 140px;
+                font-size: 1.2rem;
+            }
+
+            .prev-btn,
+            .next-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+
+            .number-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.3rem;
+            }
+
+            .game-title {
+                font-size: 2.2rem;
+            }
+
+            .result-text {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-slider {
+                height: 950px;
+            }
+
+            .voice-container, .game-container {
+                width: 95%;
+                padding: 25px 15px;
+            }
+
+            .girl-name, .game-title {
+                font-size: 1.8rem;
+            }
+
+            .voice-title {
+                font-size: 1.3rem;
+            }
+
+            .voice-btn {
+                width: 120px;
+                height: 120px;
+                font-size: 1.1rem;
+            }
+            
+            .slide-counter {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+
+            .number-buttons {
+                gap: 10px;
+            }
+
+            .number-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.2rem;
+            }
+
+            .game-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Индикатор страниц -->
+    <div class="page-indicator">
+        <div class="page-dot active" onclick="goToPage(1)"></div>
+        <div class="page-dot" onclick="goToPage(2)"></div>
+        <div class="page-dot" onclick="goToPage(3)"></div>
+    </div>
+
+    <!-- СТРАНИЦА 1: ФОТО И МУЗЫКА -->
+    <div class="page active" id="page1">
+        <div class="photo-slider">
+            <div class="slides" id="slides">
+                <!-- Фото будут добавляться через JavaScript -->
+            </div>
+
+            <button class="prev-btn" onclick="prevSlide()">❮</button>
+            <button class="next-btn" onclick="nextSlide()">❯</button>
+
+            <div class="slide-counter" id="slideCounter">1 / 12</div>
+        </div>
+
+        <audio id="musicPlayer" autoplay src="Raim.mp3"></audio>
+
+        <button class="next-page-btn" onclick="goToPage(2)">
+            <span>Тілектерді тыңдау</span> ❯
+        </button>
+    </div>
+
+    <!-- СТРАНИЦА 2: ГОЛОСОВОЕ ПОЖЕЛАНИЕ -->
+    <div class="page" id="page2">
+        <div class="voice-container">
+            <h1 class="girl-name">❤️ Асимадан ❤️</h1>
+
+            <h2 class="voice-title">Арнайы тілектер</h2>
+
+            <div class="voice-message-box">
+                <p style="color: #d4a017; font-size: 1.2rem; margin: 0;">
+                    Төмендегі түймені басып, менің дауысымды тыңда
+                </p>
+            </div>
+
+            <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceMessage()">
+                <span id="voiceIcon">🎤</span>
+                <span id="voiceText">Тыңдау</span>
+            </button>
+
+            <audio class="voice-audio" id="voiceAudio" controls style="display: none;">
+                <source src="8080897622.mp3" type="audio/mpeg">
+                Браузеріңіз аудионы қолдамайды.
+            </audio>
+
+            <p style="margin-top: 25px; font-size: 1.1rem; color: #d4a017;">
+                "Мен сені өте жақсы көремін! Туған күнің құтты болсын! ❤️"
+            </p>
+
+            <div style="display: flex; gap: 15px; margin-top: 40px;">
+                <button class="back-btn" onclick="goToPage(1)">
+                    ❮ Фотоларға қайту
+                </button>
+                <button class="next-page-btn" onclick="goToPage(3)">
+                    Ойын ойнау ❯
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА 3: МИНИ ИГРА -->
+    <div class="page" id="page3">
+        <div class="game-container">
+            <h1 class="game-title">🎮 Туған күн ойыны 🎮</h1>
+            
+            <p class="game-subtitle">
+                "Досым, бұл ойын тек сенің жеңуің үшін!<br>
+                Санды дұрыс тап, сыйлықты жеңіп ал!"
+            </p>
+
+            <div class="game-rules">
+                <h3>🎯 Ойын ережелері:</h3>
+                <ul>
+                    <li>1-10 аралығында бір сан таңдаңыз</li>
+                    <li>Компьютер де бір сан ойлайды</li>
+                    <li>Егер сіздің саныңыз компьютерден үлкен болса - жеңесіз!</li>
+                    <li>Әр жеңіс үшін +10 ұпай аласыз</li>
+                    <li>Бұл ойында сен әрдайым жеңесің! 😉</li>
+                </ul>
+            </div>
+
+            <div class="score-board">
+                <div class="score-item">
+                    <div class="score-label">ҚАНША ОЙНАДЫҢ</div>
+                    <div class="score-value" id="gamesPlayed">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">ЖЕҢІСТЕР</div>
+                    <div class="score-value" id="gamesWon">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">ҰПАЙЛАР</div>
+                    <div class="score-value" id="totalScore">0</div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <h3 style="color: #e6edf3; margin-bottom: 20px;">САН ТАҢДАҢЫЗ:</h3>
+                
+                <div class="number-buttons" id="numberButtons">
+                    <!-- Числа 1-10 будут добавлены через JavaScript -->
+                </div>
+
+                <div style="margin: 30px 0; color: #8b949e; font-size: 1.1rem;">
+                    Таңдалған сан: <span id="selectedNumber" style="color: #d4a017; font-weight: bold;">-</span>
+                </div>
+
+                <button class="play-btn" id="playButton" onclick="playGame()" disabled>
+                    🎮 ОЙНАУ
+                </button>
+
+                <div class="game-result" id="gameResult" style="display: none;">
+                    <!-- Результат игры будет отображаться здесь -->
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 40px;">
+                    <button class="back-btn" onclick="goToPage(2)">
+                        ❮ Тілектерге қайту
+                    </button>
+                    <button class="reset-btn" onclick="resetGame()">
+                        🔄 Ойынды бастау
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Список фотографий (12 фото)
+        const photos = [
+            "photo_5291915951316078573_w (1).jpg",
+            "photo_5291915951316078574_w (1).jpg",
+            "photo_5291915951316078575_w.jpg",
+            "photo_5291915951316078578_w.jpg",
+            "photo_5291915951316078585_w.jpg",
+            "photo_5291915951316078586_w.jpg",
+            "photo_5291915951316078587_x.jpg",
+            "photo_5291915951316078588_w.jpg",
+            "photo_5291915951316078590_w.jpg",
+            "photo_5291915951316078592_w.jpg",
+            "photo_5291915951316078607_y.jpg",
+        ];
+
+        let currentSlideIndex = 0;
+        let slideInterval;
+
+        // Инициализация слайдера
+        function initSlider() {
+            const slidesContainer = document.getElementById('slides');
+            slidesContainer.innerHTML = '';
+
+            photos.forEach((photoUrl, index) => {
+                const slide = document.createElement('div');
+                slide.className = `slide ${index === 0 ? 'active' : ''}`;
+                slide.innerHTML = `<img src="${photoUrl}" alt="Фото ${index + 1}">`;
+                slidesContainer.appendChild(slide);
+            });
+
+            updateSlideCounter();
+        }
+
+        // Показать следующий слайд
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlideIndex].classList.remove('active');
+
+            currentSlideIndex = (currentSlideIndex + 1) % photos.length;
+            slides[currentSlideIndex].classList.add('active');
+
+            updateSlideCounter();
+        }
+
+        // Показать предыдущий слайд
+        function prevSlide() {
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlideIndex].classList.remove('active');
+
+            currentSlideIndex = (currentSlideIndex - 1 + photos.length) % photos.length;
+            slides[currentSlideIndex].classList.add('active');
+
+            updateSlideCounter();
+        }
+
+        // Обновить счетчик слайдов
+        function updateSlideCounter() {
+            document.getElementById('slideCounter').textContent = `${currentSlideIndex + 1} / ${photos.length}`;
+        }
+
+        // Автопрокрутка слайдов
+        function startAutoSlide() {
+            slideInterval = setInterval(nextSlide, 4000); // Меняется каждые 4 секунды
+        }
+
+        function stopAutoSlide() {
+            clearInterval(slideInterval);
+        }
+
+        // Переход между страницами
+        function goToPage(pageNumber) {
+            // Скрыть все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Показать выбранную страницу
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+
+            // Обновить индикатор страниц
+            document.querySelectorAll('.page-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === pageNumber - 1);
+            });
+
+            // Если переходим на первую страницу, запускаем автопрокрутку
+            if (pageNumber === 1) {
+                startAutoSlide();
+            } else {
+                stopAutoSlide();
+            }
+
+            // Если переходим на вторую или третью страницу, останавливаем музыку с первой
+            if (pageNumber === 2 || pageNumber === 3) {
+                const musicPlayer = document.getElementById('musicPlayer');
+                if (musicPlayer) {
+                    musicPlayer.pause();
+                }
+            }
+
+            // Если возвращаемся на первую страницу, запускаем музыку
+            if (pageNumber === 1) {
+                const musicPlayer = document.getElementById('musicPlayer');
+                if (musicPlayer) {
+                    setTimeout(() => {
+                        musicPlayer.play().catch(e => {
+                            console.log("Автовоспроизведение музыки заблокировано");
+                        });
+                    }, 500);
+                }
+            }
+
+            // Если переходим на третью страницу, инициализируем игру
+            if (pageNumber === 3) {
+                setTimeout(initGame, 100);
+            }
+        }
+
+        // Голосовое сообщение
+        let isVoicePlaying = false;
+        let musicWasPlaying = false;
+
+        function toggleVoiceMessage() {
+            const voiceBtn = document.getElementById('voiceBtn');
+            const voiceIcon = document.getElementById('voiceIcon');
+            const voiceText = document.getElementById('voiceText');
+            const voiceAudio = document.getElementById('voiceAudio');
+            const musicPlayer = document.getElementById('musicPlayer');
+
+            if (!isVoicePlaying) {
+                // Если фон музыка играет — приостанавливаем её
+                if (musicPlayer && !musicPlayer.paused) {
+                    musicWasPlaying = true;
+                    musicPlayer.pause();
+                } else {
+                    musicWasPlaying = false;
+                }
+
+                // Запустить голосовое сообщение
+                voiceAudio.play();
+                voiceBtn.classList.add('playing');
+                voiceIcon.textContent = '🔊';
+                voiceText.textContent = 'Тыңдау...';
+                voiceAudio.style.display = 'block';
+                isVoicePlaying = true;
+
+                // Когда сообщение закончится — вернуть фон. музыку, если она играла
+                voiceAudio.onended = function () {
+                    voiceBtn.classList.remove('playing');
+                    voiceIcon.textContent = '🎤';
+                    voiceText.textContent = 'Тағы да тыңдау';
+                    voiceAudio.style.display = 'none';
+                    isVoicePlaying = false;
+
+                    if (musicPlayer && musicWasPlaying) {
+                        musicPlayer.play().catch(e => console.log('Фондық музыканы ойнату мүмкін емес:', e));
+                        musicWasPlaying = false;
+                    }
+                };
+            } else {
+                // Остановить голосовое сообщение
+                voiceAudio.pause();
+                voiceAudio.currentTime = 0;
+                voiceBtn.classList.remove('playing');
+                voiceIcon.textContent = '🎤';
+                voiceText.textContent = 'Тыңдау';
+                voiceAudio.style.display = 'none';
+                isVoicePlaying = false;
+
+                // Если до этого фон музыка играла — возобновляем её
+                if (musicPlayer && musicWasPlaying) {
+                    musicPlayer.play().catch(e => console.log('Фондық музыканы ойнату мүмкін емес:', e));
+                    musicWasPlaying = false;
+                }
+            }
+        }
+
+        // МИНИ ИГРА - всегда выигрышная
+        let selectedNumber = null;
+        let gamesPlayed = 0;
+        let gamesWon = 0;
+        let totalScore = 0;
+
+        function initGame() {
+            // Создаем кнопки с числами 1-10
+            const numberButtons = document.getElementById('numberButtons');
+            numberButtons.innerHTML = '';
+            
+            for (let i = 1; i <= 10; i++) {
+                const button = document.createElement('button');
+                button.className = 'number-btn';
+                button.textContent = i;
+                button.onclick = () => selectNumber(i);
+                numberButtons.appendChild(button);
+            }
+            
+            // Сброс выбранного числа
+            selectedNumber = null;
+            document.getElementById('selectedNumber').textContent = '-';
+            document.getElementById('playButton').disabled = true;
+            
+            // Скрыть предыдущий результат
+            document.getElementById('gameResult').style.display = 'none';
+            
+            // Обновить статистику
+            updateStats();
+        }
+
+        function selectNumber(number) {
+            selectedNumber = number;
+            
+            // Сбросить выделение у всех кнопок
+            document.querySelectorAll('.number-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Выделить выбранную кнопку
+            event.target.classList.add('selected');
+            
+            // Обновить отображение выбранного числа
+            document.getElementById('selectedNumber').textContent = number;
+            
+            // Активировать кнопку "Ойнау"
+            document.getElementById('playButton').disabled = false;
+        }
+
+        function playGame() {
+            if (!selectedNumber) return;
+            
+            // Увеличиваем счетчик игр
+            gamesPlayed++;
+            
+            // Компьютер "выбирает" число - всегда меньше выбранного пользователем
+            // Это гарантирует победу пользователя
+            let computerNumber;
+            if (selectedNumber > 1) {
+                // Выбираем случайное число от 1 до (selectedNumber - 1)
+                computerNumber = Math.floor(Math.random() * (selectedNumber - 1)) + 1;
+            } else {
+                // Если пользователь выбрал 1, компьютер выбирает 0 (что невозможно по правилам)
+                computerNumber = 0;
+            }
+            
+            // Пользователь всегда выигрывает!
+            const userWins = selectedNumber > computerNumber;
+            
+            if (userWins) {
+                gamesWon++;
+                totalScore += 10; // +10 очков за победу
+            }
+            
+            // Обновить статистику
+            updateStats();
+            
+            // Показать результат
+            showGameResult(selectedNumber, computerNumber, userWins);
+            
+            // Деактивировать кнопку "Ойнау" до следующего выбора
+            document.getElementById('playButton').disabled = true;
+        }
+
+        function showGameResult(userNumber, computerNumber, userWins) {
+            const gameResult = document.getElementById('gameResult');
+            gameResult.style.display = 'flex';
+            
+            let resultHTML = '';
+            
+            if (userWins) {
+                // Победные сообщения (всегда победа!)
+                const winMessages = [
+                    "🎉 КҮТТІ! СЕН ЖЕҢДІҢ! 🎉",
+                    "🏆 ТАМАША! ЖЕҢІС СЕНІКІ! 🏆",
+                    "⭐ ДОСЫМ - ЖЕҢІМПАЗ! ⭐",
+                    "🎊 БҰЛ ТУҒАН КҮНІҢДІҢ СЫНЫ! 🎊",
+                    "👑 СЕН - КҮНДІҢ ПАДЫШАСЫ! 👑"
+                ];
+                
+                const randomMessage = winMessages[Math.floor(Math.random() * winMessages.length)];
+                
+                resultHTML = `
+                    <div class="win-animation">${randomMessage}</div>
+                    <div class="result-text">
+                        Сен: ${userNumber} | Компьютер: ${computerNumber}
+                    </div>
+                    <div class="result-subtext">
+                        Сен +10 ұпай жеңіп алдың!<br>
+                        Келесі ойынға дайын бол!
+                    </div>
+                `;
+            } else {
+                // Этот блок никогда не должен выполняться, но на всякий случай
+                resultHTML = `
+                    <div class="result-text" style="color: #f85149;">
+                        ҚАТЕ БОЛДЫ...
+                    </div>
+                    <div class="result-subtext">
+                        Сен: ${userNumber} | Компьютер: ${computerNumber}<br>
+                        Бірақ бұл тек бағдарламалық қате!<br>
+                        Келесі рет сен жеңесің!
+                    </div>
+                `;
+            }
+            
+            gameResult.innerHTML = resultHTML;
+            
+            // Прокрутить к результату
+            gameResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Через 3 секунды разрешить выбор нового числа
+            setTimeout(() => {
+                document.querySelectorAll('.number-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                selectedNumber = null;
+                document.getElementById('selectedNumber').textContent = '-';
+            }, 3000);
+        }
+
+        function resetGame() {
+            gamesPlayed = 0;
+            gamesWon = 0;
+            totalScore = 0;
+            initGame();
+        }
+
+        function updateStats() {
+            document.getElementById('gamesPlayed').textContent = gamesPlayed;
+            document.getElementById('gamesWon').textContent = gamesWon;
+            document.getElementById('totalScore').textContent = totalScore;
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function () {
+            initSlider();
+            startAutoSlide();
+            initGame();
+
+            // Автозапуск музыки на первой странице
+            const musicPlayer = document.getElementById('musicPlayer');
+            setTimeout(() => {
+                if (musicPlayer) {
+                    musicPlayer.play().catch(e => {
+                        console.log("Автовоспроизведение музыки заблокировано. Пользователь должен взаимодействовать с страницей.");
+                    });
+                }
+            }, 1000);
+
+            // Остановить автопрокрутку при наведении на слайдер
+            const slider = document.querySelector('.photo-slider');
+            slider.addEventListener('mouseenter', stopAutoSlide);
+            slider.addEventListener('mouseleave', startAutoSlide);
+        });
+
+        // Клавиши для навигации
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (event.key === 'ArrowRight') {
+                nextSlide();
+            } else if (event.key === '1') {
+                goToPage(1);
+            } else if (event.key === '2') {
+                goToPage(2);
+            } else if (event.key === '3') {
+                goToPage(3);
+            }
+        });
+    </script>
+</body>
+
+</html>
